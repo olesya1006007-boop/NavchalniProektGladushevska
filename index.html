@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Навчальний проєкт</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJCb2xkIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIj48cGF0aCBkPSJNMTEuMTYsMTEuNjkzbC0uNzE3LS43NDZhMS41LDEuNSwwLDAsMC0yLjEyLS4wNDJoMGExLjUsMS41LDAsMCwwLS4wNDIsMi4xMjFsMS4xNTksMS4yMDZhMi4zNjMsMi4zNjMsMCwwLDAsMS42NzQuNzRoLjAzN2EyLjM2OCwyLjM2OCwwLDAsMCwxLjY2Mi0uNjg4bDMuOTYxLTMuOTYyYTEuNSwxLjUsMCwwLDAsMC0yLjEyMWgwYTEuNSwxLjUsMCwwLDAtMi4xMjIsMFoiLz48cGF0aCBkPSJNMTIsMjRhMS41LDEuNSwwLDAsMS0uNjA5LS4xMjlDMTEsMjMuNywxLjkwOSwxOS41NjksMS45MDksMTJWNy4yNDdBNS40OTIsNS40OTIsMCwwLDEsNS42NywyLjAyOUwxMS41MjUuMDc3YTEuNTEzLDEuNTEzLDAsMCwxLC45NSwwTDE4LjMzLDIuMDI5YTUuNDkzLDUuNDkzLDAsMCwxLDMuNzYxLDUuMjE4VjEyYzAsOC42MTgtOS4yMjQsMTEuNzkyLTkuNjE2LDExLjkyM0ExLjQ5LDEuNDksMCwwLDEsMTIsMjRaTTEyLDMuMDgxLDUtMTEuNjkzIDYuNjE5LDQuODc1YTIuNSwyLjUsMCwwLDAtMS43MSwyLjM3MlYxMmMwLDQuNzM1LDUuNDIxLDcuOTUyLDcuMTY4LDguODY1LDEuNzU3LS43MzMsNy4wMTQtMy4zODMsNy4wMTQtOC44NjVWNy4yNDdhMi41LDIuNSwwLDAsMC0xLjcxLTIuMzcyeiIvPjwvc3ZnPg==">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; overflow-x: hidden; color: white; background: #050a15; }
+        
+        .nav-link-top {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+        .nav-link-top:hover {
+            color: #FFCC33 !important;
+            text-shadow: 0 0 10px rgba(255, 204, 51, 0.7);
+        }
+
+        .content-block {
+            background: rgba(255, 255, 255, 0.05); 
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 30px 45px;
+            margin-bottom: 35px;
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .content-card {
+            background: rgba(0, 0, 0, 0.5); 
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .danger-card {
+            background: rgba(255, 68, 68, 0.07);
+            border: 1px solid rgba(255, 68, 68, 0.3);
+            border-left: 5px solid #ff4444;
+        }
+
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 45px;
+            margin: 10px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .btn-prev { background: rgba(255,255,255,0.1); color: white; border: 1px solid white; }
+        .btn-next { background: #FFCC33; color: black; border: 1px solid #FFCC33; }
+        .nav-btn:hover { opacity: 0.8; transform: translateY(-3px); }
+
+        .capsule {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s all ease;
+        }
+        .capsule:hover {
+            background: rgba(255, 204, 51, 0.2);
+            border-color: #FFCC33;
+            color: #FFCC33;
+            transform: scale(1.05);
+        }
+
+        section { min-height: 100vh; width: 100%; position: relative; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 204, 51, 0.2); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<section id="page1" style="background: url('https://i.pinimg.com/1200x/05/d9/a7/05d9a79248e086b0b1d6c9e20927f105.jpg') no-repeat center center fixed; background-size: cover;">
+    <div style="position: absolute; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.3);">
+        <table width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
+            <tr>
+                <td align="center" valign="top" style="padding-top: 140px; text-shadow: 2px 2px 20px rgba(0,0,0,1);">
+                    <div style="max-width: 950px;">
+                        <font size="5" color="white" style="letter-spacing: 5px;"><b>НАВЧАЛЬНИЙ ПРОЄКТ</b></font><br><br>
+                        <font size="3" color="#FFCC33" style="letter-spacing: 1px; text-transform: uppercase;">Комп'ютерна інженерія • Кібербезпека та захист інформації</font><br><br>
+                        <font size="7" color="white"><b>ПРАКТИЧНЕ ЗАСТОСУВАННЯ<br>АНТИВІРУСНИХ ПРОГРАМ</b></font><br><br>
+                        <div style="max-width: 800px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 25px;">
+                            <font size="4" color="#e0e0e0" style="line-height: 1.6;">Даний огляд знайомить з основними видами комп’ютерних вірусів, їх загрозами та ефективними способами захисту за допомогою антивірусних програм.</font><br><br>
+                            <font size="2" color="#FFCC33" style="letter-spacing: 0.5px;"><i>Об'єкт дослідження дипломної роботи з курсу: <b>«Комп'ютерні мережі», «Захист інформації в комп'ютерних системах», «Системне програмне забезпечення»</b></i></font>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+</section>
+<section id="page2" style="background: url('https://i.pinimg.com/1200x/5a/9b/23/5a9b23fd40b5401cf424756e8a7ffc15.jpg') no-repeat center center fixed; background-size: cover;">
+    <div style="position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center;">
+       <div style="text-align: center; width: 100%; padding: 20px;">
+    <div style="margin-bottom: 40px;">
+        <font size="7" color="white" style="text-shadow: 0 0 30px rgba(255, 255, 255, 0.4);"><b>ПРО ПРОЄКТ</b></font>
+        
+        <div style="width: 400px; height: 3px; background: linear-gradient(90deg, transparent, #FFCC33, transparent); margin: 20px auto;"></div>
+    </div>
+
+    <div style="max-width: 800px; margin: 0 auto 35px auto;">
+                <font size="3" style="line-height: 1.6; color: rgba(255,255,255,0.8);"><b>Місія проєкту:</b> Сформувати базові навички цифрової безпеки та навчити розрізняти приховані загрози. Сенс дослідження полягає у вивченні алгоритмів роботи вірусів для захисту інформаційного простору.</font><br><br>
+                <div style="background: rgba(255,204,51,0.05); padding: 10px 25px; border-radius: 12px; border: 1px dashed rgba(255,204,51,0.3); display: inline-block;"><font size="3" color="#FFCC33">Оберіть розділ для <b>дослідження</b>, щоб глибше вивчити механізми кіберзагроз та опанувати навички цифрового захисту:</font></div>
+            </div>
+           <div style="max-width: 1100px; text-align: center; margin: 0 auto;">
+                <a href="#page3" class="capsule">Що таке комп'ютерний вірус?</a>
+                <a href="#page5" class="capsule">Ознаки зараження вірусом</a>
+                <a href="#page5" class="capsule">Шкідливі дії вірусів</a>
+                <a href="#page3" class="capsule">Історія виникнення вірусів</a>
+                <a href="#page4" class="capsule">Класифікація вірусів</a>
+                <a href="#page6" class="capsule">Антивірусні програми</a>
+                <a href="#page6" class="capsule">Типи антивірусів</a>
+                <a href="#page7" class="capsule">Як зменшити ризик зараження</a>
+                <a href="#page8" class="capsule">Практичне застосування</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="page3" style="background: url('https://st3.depositphotos.com/1770008/35449/i/600/depositphotos_354492596-stock-photo-illustration-corona-viruses-covid-black.jpg') no-repeat center center fixed; background-size: cover;">
+    <div style="background-color: rgba(0, 0, 0, 0.75); min-height: 100vh; width: 100%; padding-top: 80px; padding-bottom: 80px;">
+        <table width="950" align="center" border="0" cellpadding="0" cellspacing="0">
+            <tr>
+                <td>
+                    <center>
+    <font size="7" color="white" style="text-shadow: 0 0 30px rgba(255, 255, 255, 0.4);"><b>ВІРУСИ</b></font>
+    
+    <div style="width: 400px; height: 3px; background: linear-gradient(90deg, transparent, #FFCC33, transparent); margin: 20px auto;"></div>
+    
+    <font size="5" color="#FFCC33">Що таке комп'ютерний вірус?</font>
+</center>
+
+                    <br><br>
+
+                    <div class="content-block">
+                        <font size="4" color="#FFCC33"><b>Визначення</b></font><br><br>
+                        <font size="3" style="line-height: 1.6; color: rgba(255,255,255,0.95);">
+                            <b>Комп'ютерний вірус</b> – це програма, яка маскує своє перебування на комп'ютері, виконує небажані дії без відома користувача і має властивість розповсюджуватися без керування людиною. Це невелика програма, що написана програмістом високої кваліфікації, здатна до саморозмноження й виконання різних деструктивних дій.
+                        </font>
+                    </div>
+
+         <center>
+    <div style="margin-top: -15px;"> 
+        <font size="5" color="#FFCC33"><b>Історія виникнення вірусів</b></font>
+    </div>
+</center>
+
+                    <div class="content-block">
+                        <font size="3" style="line-height: 1.8; text-align: justify; color: rgba(255,255,255,0.95);">
+                            Вважають, що ідею створення комп’ютерних вірусів окреслив письменник-фантаст <font color="#FFCC33"><b>Т. Дж. Райн</b></font>, котрий в одній із своїх книжок, написаній в США в 1977 р., описав епідемію, що за короткий час охопила біля 7000 комп’ютерів. Причиною епідемії стал комп’ютерний вірус, котрий передавався від одного комп’ютера до другого, пробирався в їх операційні системи і виводив комп’ютери з-під контролю людини. 
+                            <br><br>
+                            В 70-х роках описані факти здавалися фантастикою, і мало хто міг передбачати, що вже в кінці 80-х років проблема комп’ютерних вірусів стане великою дійсністю, хоч і не смертельною для людства в єдиноборстві з комп’ютером, але призвівшою до деяких соціальних і матеріальних втрат. 
+                            <br><br>
+                            У 1989 р. 23-річний американський студент <font color="#FFCC33"><b>Роберт Морріс</b></font> написав невеличку програму. За його задумом програма-жарт повинна була непомітно розповсюдитися з одного комп'ютера на інший, не заважаючи їхній роботі. Але допущена в програмі помилка змусила інформацію розповсюдитися з великою швидкістю, від чого всі канали зв'язку ЕОМ виявилися перевантаженими і наукова інформація у своїй більшості стала непридатною для використання. Всього за кілька годин мережі США були виведені з ладу. Епідемія охопила 6000 комп'ютерів. 
+                            <br><br>
+                            В кінці 1989 р. в пресі з’явилося повідомлення про знаходження в Японії нового, надзвичайно підступного віруса (його назвали <font color="#FFCC33"><b>хробаком</b></font>). Переповзаючи від комп’ютера до комп’ютера, по з’єднуючих їх комунікаціях, «червяк» спроможний знищувати вміст пам’яті, не залишаючи ніяких надій на відновлення даних.
+                        </font>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+</section>
+
+<section id="page4" style="background: url('https://st.depositphotos.com/1438688/3540/i/600/depositphotos_35401577-stock-photo-virus-warning.jpg') no-repeat center center fixed; background-size: cover;">
+    <div style="background: rgba(0, 0, 0, 0.5); min-height: 100vh; width: 100%; padding-top: 100px; padding-bottom: 80px;">
+        <table width="900" align="center" border="0" cellpadding="0" cellspacing="0">
+            <tr>
+                <td>
+                  <center>
+    <div style="margin-bottom: 40px;">
+        <font size="7" color="white" style="text-shadow: 0 0 30px rgba(255, 255, 255, 0.4);"><b>КЛАСИФІКАЦІЯ ВІРУСІВ</b></font>
+        
+        <div style="width: 400px; height: 3px; background: linear-gradient(90deg, transparent, #FFCC33, transparent); margin: 20px auto;"></div>
+    </div>
+</center>
+
+                    <div class="content-card" style="border-left: 5px solid #FFCC33;">
+                        <font size="5" color="#FFCC33"><b>За середовищем перебування:</b></font><br><br>
+                        <font size="3" style="line-height: 1.8; color: rgba(255,255,255,0.9);">
+                            • <b>Файлові</b> – заражають виконувані файли (*.exe, *.sys, *.dll).<br>
+                            • <b>Завантажувальні (бутові)</b> – вражають завантажувальні сектори дисків.<br>
+                            • <b>Мережеві</b> – активно використовують протоколи мереж для розповсюдження.
+                        </font>
+                    </div>
+
+                    <div class="content-card">
+                        <font size="5" color="#FFCC33"><b>За способом зараження:</b></font><br><br>
+                        <font size="3" style="line-height: 1.8; color: rgba(255,255,255,0.9);">
+                            • <b>Резидентний вірус</b> — копіює себе в оперативну пам'ять і лишається активним до вимкнення ПК.<br>
+                            • <b>Нерезидентні віруси</b> — активуються лише в момент запуску зараженого файлу.
+                        </font>
+                    </div>
+
+                    <div class="content-card">
+                        <font size="5" color="#FFCC33"><b>За зовнішнім виглядом:</b></font><br><br>
+                        <font size="3" style="line-height: 1.8; color: rgba(255,255,255,0.9);">
+                            • <b>Звичайні віруси</b> — програмний код чітко видно при аналізі.<br>
+                            • <b>Поліморфні</b> — кожен раз змінюють свій код, щоб обманути антивірус.<br>
+                            • <b>Невидимі (Stealth)</b> — перехоплюють запити системи та приховують свою присутність.
+                        </font>
+                    </div>
+
+                    <div class="content-card danger-card">
+                        <font size="5" color="#ff4444"><b>За рівнем загрози:</b></font><br><br>
+                        <font size="3" style="line-height: 1.8; color: rgba(255,255,255,0.9);">
+                            • <b>Нешкідливі</b> — лише заповнюють диск або пам'ять.<br>
+                            • <b>Безпечні</b> — проявляються візуальними чи звуковими жартами.<br>
+                            • <b>Небезпечні</b> — видаляють файли або спричиняють програмні збої.<br>
+                            • <b>Дуже небезпечні</b> — призводять до виходу з ладу «заліза» чи повної втрати бази даних.
+                        </font>
+                    </div>
+
+                    <div class="content-card">
+                        <font size="5" color="#FFCC33"><b>Типи шкідливих програм:</b></font><br><br>
+                        <font size="3" style="line-height: 1.8; color: rgba(255,255,255,0.9);">
+                            • <b>Хробаки (Worms)</b> — самостійно розмножуються, забиваючи канали зв'язку.<br>
+                            • <b>Макро-віруси</b> — живуть всередині офісних документів (Word, Excel).<br>
+                            • <b>Троянські програми</b> — підступно маскуються під корисні утиліти, викрадаючи паролі.
+                        </font>
+                    </div>
+               </td>
+            </tr>
+        </table>
+    </div>
+</section>
+
+<section id="page5" style="background: url('https://i.pinimg.com/1200x/b1/6d/69/b16d694c254be39d7d1e8973743c53fb.jpg') no-repeat center center fixed; background-size: cover;">
+    <div style="background-color: rgba(0, 0, 0, 0.8); min-height: 100vh; width: 100%; padding-top: 100px; padding-bottom: 80px;">
+        <table width="950" align="center" border="0" cellpadding="0" cellspacing="0">
+            <tr>
+                <td>
+                    <center>
+    <font size="7" color="white" style="text-shadow: 0 0 30px rgba(255, 255, 255, 0.4);"><b>ОЗНАКИ ТА ДІЇ ВІРУСІВ</b></font>
+    
+    <div style="width: 400px; height: 3px; background: linear-gradient(90deg, transparent, #FFCC33, transparent); margin: 20px 0;"></div>
+    
+    <font size="5" color="#FFCC33">Як розпізнати та зупинити загрозу</font>
+</center>
+                    <br><br>
+                    <table width="100%" border="0" cellspacing="10" cellpadding="0">
+                        <tr>
+                            <td width="50%" valign="top">
+                                <div class="content-block" style="min-height: 480px;">
+                                    <font size="5" color="#FFCC33"><b>Ознаки зараження</b></font><br><br>
+                                    <font size="3" color="#aaa"><i>Приховані симптоми:</i></font>
+                                    <font size="3" style="line-height: 1.6; color: rgba(255,255,255,0.9);">
+                                        <ul>
+                                            <li>Зменшення обсягу вільної пам'яті.</li>
+                                            <li>Уповільнення роботи системи.</li>
+                                            <li>Зміни в розмірах виконуваних файлів.</li>
+                                            <li>Незрозумілі помилки при завантаженні.</li>
+                                        </ul>
+                                    </font>
+                                    <font size="3" color="#ff4444"><i>Явні ознаки:</i></font>
+                                    <font size="3" style="line-height: 1.6; color: rgba(255,255,255,0.9);">
+                                        <ul>
+                                            <li>Зникнення файлів або папок.</li>
+                                            <li>Поява невідомих процесів у системі.</li>
+                                            <li>Неможливість запуску антивірусу.</li>
+                                            <li>Дивні звуки або візуальні ефекти.</li>
+                                            <li>Часте "зависання" комп'ютера.</li>
+                                        </ul>
+                                    </font>
+                                </div>
+                            </td>
+                            <td width="50%" valign="top">
+                                <div class="content-block" style="min-height: 480px; border-left: 5px solid #ff4444;">
+                                    <font size="5" color="#ff4444"><b>Шкідливі дії</b></font><br><br>
+                                    <font size="3" style="line-height: 1.8; color: rgba(255,255,255,0.95);">
+                                        • <b>Руйнування даних:</b> повне видалення або пошкодження структури файлів.<br>
+                                        • <b>Блокування доступу:</b> шифрування дисків (віруси-вимагачі).<br>
+                                        • <b>Шпигунство:</b> запис натискань клавіш та викрадення паролів.<br>
+                                        • <b>Перехоплення трафіку:</b> використання ПК для розсилки спаму або DDoS-атак.<br>
+                                        • <b>Психологічна атака:</b> виведення образливих повідомлень.
+                                    </font>
+                                    <br><br>
+                                    <center>
+                                        <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZDJ5MWJ0MGJ1enA3dTZ3NnAyamdxdHE5ZjNzZWxuZGRhemp3NHZmeSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IJD1JUV8iNO9O/giphy.gif" width="280" style="border-radius: 15px; border: 1px solid rgba(255,68,68,0.3);">
+                                    </center>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </div>
+</section>
+
+<section id="page6" style="background: url('https://i.pinimg.com/1200x/28/5c/cd/285ccdc4772a66845c803c0ccfbc7666.jpg') no-repeat center center fixed; background-size: cover;">
+    <div style="background-color: rgba(0, 0, 0, 0.85); min-height: 100vh; width: 100%; padding-top: 80px; padding-bottom: 80px;">
+        
+        <table width="1000" align="center" border="0" cellpadding="0" cellspacing="0">
+            <tr>
+                <td>
+                    <center>
+<font size="7" color="white" style="text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);"><b>АНТИВІРУСНІ ПРОГРАМИ</b></font>
+<div style="width: 400px; height: 3px; background: linear-gradient(90deg, transparent, #FFCC33, transparent); margin: 20px 0;"></div>
+</center>
+
+                    <div class="content-block">
+                        <font size="4" style="line-height: 1.8; color: rgba(255,255,255,0.9);">
+                           Фейкова реклама в Google, троян, атакуючий банківські додатки, здирство грошей (фішинг) з допомогою фейкових сайтів – це лише деякі з останніх загроз, із якими стикаються користувачі. Злочинці роблять все, щоб заразити комп'ютери, вкрасти дані та гроші. Надійні найкращі антивіруси захистять вас від великих втрат.
+
+Антивірусна програма – один із найважливіших інструментів, який має бути встановлений на кожному персональному комп'ютері, ноутбукці, мобільному телефоні або планшеті. Захист від шкідливих програм є надзвичайно важливим, оскільки незахищена операційна система може стати метою атаки. Ще півбіди, якщо це просто комп'ютерний вірус. Гірше, якщо в пристрій потрапить шпигунське ПЗ тощо.
+                   </font>
+                    </div>
+
+                    <div class="content-block" style="border-left: 5px solid #FFCC33;">
+                        <font size="6" color="#FFCC33"><b>Типи антивірусних програм</b></font><br><br>
+                        <font size="4" style="line-height: 1.8;">
+                            <span style="color: #FFCC33;"><b>• Детектори</b></span> — перевіряють оперативну або зовнішню пам'ять на наявність вірусу за допомогою розрахованої контрольної суми або сигнатури (частина коду, що повторюється) і складають список ушкоджених програм.<br>
+                            <span style="color: #FFCC33;"><b>• Фаги</b></span> — виявляють та знешкоджують вірус (фаг) або кілька вірусів.<br>
+                            <span style="color: #FFCC33;"><b>• Ревізори</b></span> —програми, що контролюють можливі засоби зараження комп'ютера, тобто вони можуть виявити вірус, невідомий програмі.<br>
+                            <span style="color: #FFCC33;"><b>• Монітори</b></span> — резидентні програми, які постійно зберігаються у пам'яті й у визначений користувачем час перевіряють оперативну пам'ять комп'ютера (включаючи додаткову та розширену), файли, завантажувальний сектор, FAT-таблицю.<br>
+                            <span style="color: #FFCC33;"><b>• Вакцини</b></span> —програми, які використовуються для оброблення файлів та завантажувальних секторів з метою передчасного виявлення вірусів.
+                        </font>
+                    </div>
+
+                    <div class="content-block">
+                        <font size="6" color="#FFCC33"><b>Рейтинг найкращих антивірусних програм</b></font>
+                        <br><br>
+                        <font size="3" style="line-height: 1.7; text-align: justify; color: rgba(255,255,255,0.95);">
+                            
+                            <b style="font-size: 1.2em; color: #FFCC33;">1. ESET NOD32</b><br>
+                            ТОП найкращих антивірусів відкриває ESET NOD32. Це антивірус, який має найменше навантаження на систему, забезпечуючи при цьому високий рівень безпеки. Орієнтований на домашніх користувачів. Він захищає комп'ютери (з Windows 10, 8.1, 7 або Vista) від вірусів, шпигунських програм та програм-вимагачів (що вимагають викуп в обмін на розблокування доступу до раніше зашифрованих файлів). Програма може швидко виявити зловмисника, який намагається влаштуватися на диску. NOD32 практично непомітний під час роботи, а при грі перемикається в ще більш стриманий режим. Саме тому він такий популярний і високо цінується. Так що, якщо ви ставите питання, який антивірус купити для домашнього використання, ESET NOD32 Antivirus стане гарним вибором.<br><br>
+
+                            <b style="font-size: 1.2em; color: #FFCC33;">2. Norton 360</b><br>
+                            Якщо говорити про те, які найпопулярніші антивіруси, Norton 360, безумовно, виділяється серед інших програм. Недарма Norton отримує найвищі оцінки у рейтингах антивірусів AV Test. Програма пропонує найкращий антивірусний захист і бореться зі шпигунськими та програмами-вимагачами. Ви можете встановити Norton 360 на свій комп'ютер (ПК, Mac), планшет та смартфон (Android, iOS). Ви можете вибрати одну із трьох версій Norton 360: Standard, Deluxe, Premium. Вони відрізняються кількістю пристроїв, що захищаються (1-10), ємністю хмарного резервного копіювання (до 75 ГБ), додатковими функціями (у більш високих пакетах є батьківський контроль, пошук особистих даних у даркнеті тощо) і ціною. VPN доступний у кожному тарифному плані. Ефективний, відомий та визнаний антивірус Norton 360 пропонує, серед іншого: захист від шпигунських програм, програм-вимагачів або пошкодження ресурсів пристрою. Творці вихваляються, що використовували інноваційні рішення для захисту клієнтів, у тому числі штучний інтелект (ШІ) та машинне навчання.<br><br>
+
+                            <b style="font-size: 1.2em; color: #FFCC33;">3. Norton 360 For Gamers</b><br>
+                            До антивірусних програм спеціально включено окремо Norton 360 For Gamers. Це продукт, призначений переважно для геймерів і розрахований на кількість пристроїв до 3 одиниць. Цікаво, що програмне забезпечення не тільки забезпечує безпеку, але й оптимізує продуктивність гри, зводячи до мінімуму затримки та падіння плавності, а також обмежує системні ресурси, що виділяються додаткам, які працюють у фоновому режимі. Завдяки цій програмі у вас також буде до 50 ГБ для резервного копіювання даних у хмарі. Є функція VPN, що забезпечує максимальну конфіденційність, менеджер паролів і навіть механізм блокування веб-камери та батьківський контроль.<br><br>
+
+                            <b style="font-size: 1.2em; color: #FFCC33;">4. ESET Smart Security Premium</b><br>
+                            ESET Smart Security Premium забезпечує безпеку у всіх аспектах на дуже високому рівні. Програмне забезпечення, що входить до ТОП кращих антивірусів, є багатофункціональним комплексом, оснащеним різними механізмами безпеки: від шифрування даних до менеджера паролів, захисту від атак на основі сценаріїв, банківського захисту та сканера пам'яті. Всі ці рішення, а також великі функции захисту від фішингу та спаму роблять його продуктом, що відповідає очікуванням великих компаній.<br><br>
+
+                            <b style="font-size: 1.2em; color: #FFCC33;">5. Avast Free Antivirus</b><br>
+                           Рейтинги антивірусів не обходяться без популярної програми Avast Free Antivirus. Ймовірно, це один із найвідоміших безкоштовних антивірусів. В Avast ви знайдете, насамперед, потужний щит від вірусів та шкідливого ПЗ, що працює в режимі реального часу (виробник задіяв можливості штучного інтелекту). Антивірус шукає вразливості у мережах Wi-Fi, не дозволяє зовнішнім програмам шифрувати або змінювати файли, а також попереджає перед відкриттям підозрілого сайту. Великою перевагою є аварійний диск, який дозволяє сканувати пристрій перед запуском системи. Avast не уповільнює роботу вашого комп'ютера і не повідомляє про помилкові спрацьовування. Встановити програму можна на Windows, MacOS, Android та iOS. Avast Free Antivirus призначений лише для домашнього використання та не може застосовуватись у комерційних цілях.<br><br>
+
+                            <b style="font-size: 1.2em; color: #FFCC33;">6. Comodo AntiVirus</b><br>
+Ще один хороший варіант із ТОП антивірусів на ПК, якщо хочете знати, який безкоштовний антивірус вибрати у 2024 році. Безкоштовний план Comodo включає захист критично важливих елементів системи, функції блокування шкідливих програм, пісочницю, тобто безпечний віртуальний простір, в якому відкриваються підозрілі файли, інструмент виявлення шпигунських програм і аварійний диск. Comodo – безкоштовний антивірус, який працює у хмарі, де він перевіряє кожен файл перед відкриттям на комп'ютері. Вбудований активний захист нейтралізує шкідливе програмне забезпечення до того, как воно зможе заразити систему.br><br>
+
+                            <b style="font-size: 1.2em; color: #FFCC33;">7. AVG AntiVirus</b><br>
+                            Якщо шукаєте хороші антивіруси, зверніть увагу на базовую програму для вашого комп'ютера – AVG AntiVirus. Антивірус від AVG – масштабний продукт, який не обтяжить бюджет. Його власником та виробником є Avast з 2016 року, так що це чимось схоже програмне забезпечення. Це безкоштовний антивірус, який забезпечить надійний базовий захист комп'ютера в режимі реального часу. AVG блокує віруси, шпигунське програмне забезпечення, програми-вимагачі, комп'ютерних черв'яків, небезпечні посилання та вкладення електронної пошти, а також контролює продуктивність вашого комп'ютера. Використовуючи безкоштовний AVG, ви забезпечуєте своєму пристрої 6 рівнів захисту. Важливим елементом є постійне оновлення програми. Платний варіант містить добре розвинені інструменти, які здатні ефективно захистити пристрої користувача.<br><br>
+
+                            <b style="font-size: 1.2em; color: #FFCC33;">8. McAfee Total Protection</b><br>
+                            Антивірус преміум-класу, безпечний перегляд Інтернету та оптимізація комп'ютера – це все про McAfee Total Protection. Антивірус Макафі захищає від вірусів, програм-вимагачів та інших типів шкідливих та шпигунських програм. Програма фільтрує спам, шифрує файли, допомагає ефективно видалити дані, яких хочете позбутися, пропонує хороший менеджер паролів (у кожному плані). У McAfee вы знайдете програму підвищення продуктивності комп'ютера. Що дає? Серед іншого, автоматично збільшує продуктивність процесора до 36% для будь-якої програми, допомагає працювати на 6% швидше, знижує витрату заряду батареї ноутбука та блокує автоматичне відтворення відео на веб-сайтах.<br><br>
+
+                            <b style="font-size: 1.2em; color: #FFCC33;">9. Windows Defender</b><br>
+                           Рейтинг антивірусів буде неповним без відомої програми Windows Defender. Найбільшою перевагою Windows Defender є поєднання безкоштовної служби з гарним захистом від шкідливих програм. Додайте до цього простоту роботи – користувачеві операційної системи Windows не потрібно нічого встановлювати, програма є частиною системи – і ви отримаєте відповідь, чому багато хто вважає Windows Defender достатнім захистом. Так, Windows Defenders не має додаткових опцій, які пропонують платні конкуренти, такі як підвищення продуктивності пристрою, VPN або очищення комп'ютера. Але захист у режимі реального часу, перевірка файлів під час завантаження, батьківський контроль (за допомогою браузера Edge), захист від фішингу – гідні функції, які пропонує Windows Defender.<br><br>
+
+                            <b style="font-size: 1.2em; color: #FFCC33;">10. Bitdefender Free</b><br>
+                            Завершує ТОП-10 найкращих антивірусів на ПК – безкоштовний антивірус від Bitdefender. Ця програма забезпечує базовий антивірусний захист і позбавлена деяких важливих функцій, які є у платних пакетах Bitdefender та безкоштовних додатках сторонніх виробників. У складі програмного забезпечення Bitdefender Free Antivirus можна використовувати класичний антивірус, який дозволяє сканувати комп'ютер, є активний моніторинг загроз у реальному часі та захист мережі. Антивірус захищає пристрій від загроз з боку шкідливого, шпигунського та рекламного програмного забезпечення, а також має частковий захист від програм-вимагачів.
+                        </font>
+                    </div>
+
+                    <div class="content-block" style="border: 1px solid rgba(255, 68, 68, 0.5); background: rgba(255, 68, 68, 0.05);">
+                        <font size="3" color="#ff4444">
+                             Не включено до рейтингу Kaspersky Free від російської компанії «Лабораторія Касперського». Ще до початку війни та російського вторгнення як його творець, так і продукція викликали численні суперечки та сумніви, коли справа стосувалася питань безпеки. Насамперед через підозри у зв'язках компанії та її творця з ФСБ та іншими російськими спецслужбами. Після російського вторгнення в Україну ці страхи та побоювання лише посилилися. Багато урядових установ у Європі та США випустили попередження про програмне забезпечення «Лабораторії Касперського» та заборонили його використання на урядових пристроях через побоювання, що воно може бути використане для атак та шпигунства.
+                        </font>
+                    </div>
+                    <center>     
+                    </center>
+
+                </td>
+            </tr>
+        </table>
+    </div>
+</section>        
+<section id="page7" style="background: url('https://st3.depositphotos.com/9880800/14506/i/600/depositphotos_145064469-stock-photo-woman-studying-with-laptop.jpg') no-repeat center center fixed; background-size: cover;">
+    <div style="background-color: rgba(0, 0, 0, 0.85); min-height: 100vh; width: 100%; padding-top: 80px; padding-bottom: 80px;">
+        
+        <table width="1000" align="center" border="0" cellpadding="0" cellspacing="0">
+            <tr>
+                <td>
+                    <center>
+                        <font size="7" color="white" style="text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);"><b>ЯК ЗМЕНШИТИ РИЗИК ЗАРАЖЕННЯ</b></font>
+                        <div style="width: 400px; height: 3px; background: linear-gradient(90deg, transparent, #FFCC33, transparent); margin: 20px 0;"></div>
+                        <font size="5" color="#FFCC33">Базові правила цифрової гігієни</font>
+                    </center>
+
+                    <br><br>
+
+                    <table width="100%" border="0" cellspacing="15" cellpadding="0">
+                        <tr>
+                            <td width="33%" valign="top">
+                                <div style="background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 204, 51, 0.4); padding: 30px; border-radius: 20px; min-height: 220px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                                    <font size="6"></font><br><br>
+                                    <font size="4" color="white" style="line-height: 1.6;">
+                                        Оснастіть свій комп'ютер однією із <font color="#FFCC33"><b>сучасних антивірусних програм</b></font>
+                                    </font>
+                                </div>
+                            </td>
+                            <td width="33%" valign="top">
+                                <div style="background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 204, 51, 0.4); padding: 30px; border-radius: 20px; min-height: 220px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                                    <font size="6"></font><br><br>
+                                    <font size="4" color="white" style="line-height: 1.6;">
+                                        Користуйтеся лише <font color="#FFCC33"><b>перевіреними джерелами</b></font> інформації
+                                    </font>
+                                </div>
+                            </td>
+                            <td width="33%" valign="top">
+                                <div style="background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 204, 51, 0.4); padding: 30px; border-radius: 20px; min-height: 220px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                                    <font size="6"></font><br><br>
+                                    <font size="4" color="white" style="line-height: 1.6;">
+                                        Постійно <font color="#FFCC33"><b>оновлюйте</b></font> встановлене ПЗ та антивірусні бази
+                                    </font>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" align="center">
+                                <div style="background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 204, 51, 0.6); padding: 35px; border-radius: 25px; width: 85%; box-shadow: 0 15px 40px rgba(0,0,0,0.6);">
+                                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                            <td width="100" align="center"><font size="7"></font></td>
+                                            <td style="padding-left: 20px;">
+                                                <font size="5" color="white">
+                                                    Робіть <font color="#FFCC33"><b>архівні копії</b></font> цінної для Вас інформації
+                                                </font><br>
+                                                <font size="3" color="#aaa" style="letter-spacing: 1px;">Хмарні сховища, зовнішні SSD, флеш-накопичувачі</font>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <br><br>
+
+                    <center>
+                        <div style="background: linear-gradient(135deg, #FFCC33, #FFB300); padding: 20px 50px; border-radius: 50px; display: inline-block; box-shadow: 0 10px 40px rgba(255, 204, 51, 0.4);">
+                            <font size="5" color="black"><b>Результат: зниження ризику на 99%</b></font>
+                        </div>
+                        <br><br><br>                 
+                    </center>
+                </td>
+            </tr>
+        </table>
+    </div>
+</section>
+
+<section id="page8" style="background: url('https://i.pinimg.com/1200x/83/eb/50/83eb5087493f20323f6ca7b79bc8ece9.jpg') no-repeat center center fixed; background-size: cover;">
+    <div style="background-color: rgba(0, 0, 0, 0.85); min-height: 100vh; width: 100%; padding-top: 80px; padding-bottom: 80px;">
+        
+        <table width="1000" align="center" border="0" cellpadding="0" cellspacing="0">
+            <tr>
+                <td>
+                    <center>
+                        <font size="7" color="white" style="text-shadow: 0 0 30px rgba(255, 255, 255, 0.4);"><b>ПРАКТИЧНЕ ЗАСТОСУВАННЯ</b></font>
+                        <div style="width: 450px; height: 3px; background: linear-gradient(90deg, transparent, #FFCC33, transparent); margin: 20px auto;"></div>
+                        <font size="5" color="#FFCC33">Дослідження функціоналу Avast Free Antivirus</font>
+                    </center>
+
+                    <br><br>
+
+                    <div class="content-card" style="border-left: 5px solid #FFCC33;">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td valign="top" style="padding-bottom: 20px;">
+                                    <font size="5" color="#FFCC33"><b>Крок 1: Запуск програми</b></font><br><br>
+                                    <font size="4" style="line-height: 1.6; color: rgba(255,255,255,0.9);">
+                                        Відкриваємо головне вікно антивіруса <b>Avast</b>. Тут ми бачимо загальний стан захисту комп'ютера. Натискаємо кнопку <b>"Інтелектуальне сканування"</b> для швидкої перевірки основних вузлів системи.
+                                    </font>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <img src="https://raw.githubusercontent.com/olesya1006007-boop/navchalniproektHladushevska/91917acebaaca8539ef0d2b2bbd396714870a15d/images/first.jpg" width="900" style="border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 15px 35px rgba(0,0,0,0.6);">
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="content-card">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td valign="top" style="padding-bottom: 20px;">
+                                    <font size="5" color="#FFCC33"><b>Крок 2: Процес перевірки</b></font><br><br>
+                                    <font size="4" style="line-height: 1.6; color: rgba(255,255,255,0.9);">
+                                        Під час сканування антивірус перевіряє наявність вірусів, застаріле програмне забезпечення, шкідливі розширення браузера та інші проблеми з продуктивністю.
+                                    </font>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <img src="https://raw.githubusercontent.com/olesya1006007-boop/navchalniproektHladushevska/91917acebaaca8539ef0d2b2bbd396714870a15d/images/second.jpg" width="900" style="border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 15px 35px rgba(0,0,0,0.6);">
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="content-card">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td valign="top" style="padding-bottom: 20px;">
+                                    <font size="5" color="#FFCC33"><b>Крок 3: Результати сканування</b></font><br><br>
+                                    <font size="4" style="line-height: 1.6; color: rgba(255,255,255,0.9);">
+                                        Після завершення перевірки Avast видає список знайдених проблем. Програма виділяє знайдені віруси та <b>"Складні проблеми"</b>, які можуть впливати на безпеку системи.
+                                    </font>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <img src="https://raw.githubusercontent.com/olesya1006007-boop/navchalniproektHladushevska/91917acebaaca8539ef0d2b2bbd396714870a15d/images/third.jpg" width="900" style="border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 15px 35px rgba(0,0,0,0.6);">
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="content-card danger-card">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td valign="top" style="padding-bottom: 20px;">
+                                    <font size="5" color="#ff4444"><b>Крок 4: Аналіз помилок доступу</b></font><br><br>
+                                    <font size="4" style="line-height: 1.6; color: rgba(255,255,255,0.9);">
+                                        При спробі виправити "складні проблеми", програма видає повідомлення <b>"Контент недоступний"</b>. Це підтверджує, що повний функціонал доступний лише у версії <b>Premium Security</b>.
+                                    </font>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <img src="https://raw.githubusercontent.com/olesya1006007-boop/navchalniproektHladushevska/91917acebaaca8539ef0d2b2bbd396714870a15d/images/result.jpg" width="900" style="border-radius: 15px; border: 1px solid rgba(255,68,68,0.3); box-shadow: 0 15px 35px rgba(0,0,0,0.6);">
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="content-block" style="border: 1px solid #FFCC33; background: rgba(255, 204, 51, 0.05); text-align: center; margin-top: 45px;">
+                        <font size="6" color="#FFCC33"><b>ПІДСУМОК ПРАКТИЧНОЇ РОБОТИ</b></font>
+                        <br><br>
+                        <font size="4" style="line-height: 1.8; color: #ffffff;">
+                            В ході роботи було вивчено інтерфейс <b>Avast</b> та процес сканування. Було з'ясовано, що безкоштовна версія ефективна для виявлення загроз, але має обмеження щодо виправлення системних проблем.
+                        </font>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+</section>
+</body>
+</html>
